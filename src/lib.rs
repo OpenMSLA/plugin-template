@@ -3,7 +3,10 @@ mod manifest;
 #[plugin_macro::plugin]
 mod plugin {
     use crate::manifest::MANIFEST;
-    use msla_plugin_system::types::plugin_api::{PluginInfo, PluginLifecycle};
+    use msla_plugin_system::{
+        abi_types::error::PluginError,
+        types::plugin_api::{PluginInfo, PluginLifecycle},
+    };
 
     struct TemplatePlugin {}
 
@@ -16,8 +19,10 @@ mod plugin {
 
     #[plugin_feat(main)]
     impl PluginLifecycle for TemplatePlugin {
-        fn on_load(&mut self) {
-            println!("on_load()")
+        fn on_load(&mut self) -> Result<(), PluginError> {
+            println!("on_load()");
+
+            Ok(())
         }
 
         fn on_unload(&mut self) {
